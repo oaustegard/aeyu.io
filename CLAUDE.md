@@ -58,17 +58,17 @@ src/
     Heatmap.js      Ride heatmap page: filters, pan/zoom, backfill button (#301)
     RideReplay.js   Per-ride 3D replay and segment ghost race (top of ActivityDetail)
     SyncProgress.js    Legacy sync screen (now inline in Dashboard)
-  bike-fit/         Bike Fit, a separate page that shares no code with the app (copied from oaustegard/experiments/bike-fit)
+  bike-fit/         Bike Fit: films a rider on a trainer, measures joint angles, suggests saddle and bar changes. Imports nothing from the rest of src/. oaustegard/experiments/bike-fit is a second, independent copy: make fixes to the measuring code in both
     app.js          Screens, hash routes (#/new, #/fit/ID, #/compare/A/B), header
-    pose.js         RTMPose-m: model download and cache, WebGPU engine, ONNX Runtime fallback
+    pose.js         The joint-finding model (RTMPose-m): download, cache, WebGPU engine, ONNX Runtime where there is no WebGPU
     capture.js      Camera, voice prompts, automatic start of the recording
-    measure.js      Plays the video through the model and picks the pictures to keep
-    fit.js          Joints per frame to angles (no DOM)
-    advice.js       Published ranges, verdicts, what to change
+    measure.js      Plays the video through the model; returns the measurements and one stretch of frames to show with the result
+    fit.js          Joints per frame to angles; no DOM, so test/bike-fit.test.js runs it in Node
+    advice.js       Compares each angle with its published range and says what to change
     draw.js         Skeleton on the picture, share picture
-    store.js        Its own IndexedDB database, aeyu-bike-fit (fits, settings)
+    store.js        IndexedDB database aeyu-bike-fit: saved fits and settings
 bike-fit.html       Bike Fit entry page; styles in bike-fit.css
-assets/bike-fit/    The drawn example rider
+assets/bike-fit/    Pictures and joints of a drawn rider, shown by "See an example"
 callback.html       OAuth redirect target
 geo/cities/         GeoNames populated places (pop 5000+, CC BY 4.0) in 10°×10° JSON tiles, [name, lat, lng, pop]
 demo-data.json      Canned demo data (~60 activities, 10 segments)
@@ -82,7 +82,7 @@ vendor/
   htm-preact.mjs    HTM/Preact bindings (exports html tagged template)
   tailwind.css      Pre-built Tailwind CSS (generated from tailwind-input.css)
   tailwind-input.css  Tailwind CLI input with @source directives
-  webgpu-kit/       ONNX model runner for WebGPU, Bike Fit only (version in webgpu-kit.lock.json; do not edit)
+  webgpu-kit/       ONNX model runner for WebGPU, Bike Fit only (copied from oaustegard/webgpu-kit, version in vendor/webgpu-kit/webgpu-kit.lock.json; do not edit)
   onnxruntime/      onnxruntime-web 1.23.2 wasm build, Bike Fit only, for browsers without WebGPU
 worker/
   worker.js         Cloudflare Worker: /auth/token, /auth/refresh
