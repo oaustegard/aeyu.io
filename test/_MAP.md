@@ -1,8 +1,9 @@
 # test/
-*Files: 19 | Subdirectories: 1*
+*Files: 20 | Subdirectories: 2*
 
 ## Subdirectories
 
+- [fixtures/](./fixtures/_MAP.md)
 - [screenshots/](./screenshots/_MAP.md)
 
 ## Files
@@ -17,6 +18,10 @@
 
 ### award-priority.test.js
 > Imports: `node:test, strict, award-config.js`
+- *No top-level symbols*
+
+### bike-fit.test.js
+> Imports: `node:test, strict, node:fs, node:zlib, fit.js`...
 - *No top-level symbols*
 
 ### critical-power.test.js

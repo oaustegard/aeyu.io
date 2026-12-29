@@ -88,7 +88,7 @@ export const FAQ_ENTRIES = [
   {
     id: "privacy",
     question: "Is my data private?",
-    answer: "Completely. Your Strava data never leaves your browser. No analytics, no tracking, no cookies, no server logs. The only network requests go directly to Strava's API.",
+    answer: "Completely. Your Strava data never leaves your browser. No analytics, no tracking, no cookies, no server logs. Apart from loading the app itself, and the Bike Fit model if you use that page, the only network requests go directly to Strava's API.",
   },
   {
     id: "cross-device",
@@ -134,6 +134,11 @@ export const FAQ_ENTRIES = [
     id: "power-curve",
     question: "What is the fatigue power curve?",
     answer: "Your best average power at every duration from 1 second to 5 hours, split by how much work you had already done in the ride. Open it from the avatar menu → Power curve. Each line is a bin: Fresh is your ordinary power curve, and After 1,000 / 2,000 / 3,000 kJ holds the best efforts that started after at least that much work in the ride, so it shows how much power you keep when tired. The CP and W′ table refits Critical Power from each line's 3–30 minute bests and shows how far CP drops against Fresh. Filter by date or year and by indoor or outdoor rides, and toggle bins on or off; the lines and the fit update instantly. Hover or touch the chart to see the best power at that duration and the ride that set it, and click to open that ride. The heavy step runs once per page load on your GPU with WebGPU, and on the CPU in browsers without it, entirely on your device. It needs the full second-by-second power stream of each ride: new rides store it during sync, and older rides' streams download during sync too, one Strava request per ride paced by the rate limit. Press 'Download now' on the page to fetch them right away.",
+  },
+  {
+    id: "bike-fit",
+    question: "What is Bike Fit?",
+    answer: "A page that measures your position on the bike from a video. Put the bike on a trainer and the phone about 3 metres to the side, then open Bike Fit from the avatar menu. It finds your joints in the video, measures your knee, hip, back and elbow angles, compares them with published ranges and suggests what to change. Record again after an adjustment to compare before with after. Compare two recordings rather than trust one number: in tests with a drawn rider the knee read 5 to 7° too straight, while the difference between two saddle heights was right within 1°. The video, pictures and measurements stay in this browser. The code loads only when you open the page, and the first recording downloads the model that finds your joints (28 MB). It needs no Strava data.",
   },
   {
     id: "wbal",
@@ -681,6 +686,10 @@ export function Dashboard() {
           {
             label: "Power curve",
             onClick: () => navigate("/power"),
+          },
+          {
+            label: "Bike Fit",
+            onClick: () => { window.location.href = "/bike-fit"; },
           },
           {
             label: "Rides & Awards",
@@ -1783,7 +1792,7 @@ export function Dashboard() {
                   <svg class="w-4 h-4 group-open:rotate-180 transition-transform flex-shrink-0 ml-2" style="color: var(--text-tertiary);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                 </summary>
                 <div class="pt-3 pb-1" style="font-family: var(--font-body); font-size: 0.875rem; color: var(--text-secondary);">
-                  Completely. Your Strava data never leaves your browser. No analytics, no tracking, no cookies, no server logs. The only network requests go directly to Strava's API.
+                  Completely. Your Strava data never leaves your browser. No analytics, no tracking, no cookies, no server logs. Apart from loading the app itself, and the Bike Fit model if you use that page, the only network requests go directly to Strava's API.
                 </div>
               </details>
 
@@ -1880,6 +1889,16 @@ export function Dashboard() {
                 </summary>
                 <div class="pt-3 pb-1" style="font-family: var(--font-body); font-size: 0.875rem; color: var(--text-secondary);">
                   Your best average power at every duration from 1 second to 5 hours, split by how much work you had already done in the ride. Open it from the avatar menu → Power curve. Each line is a bin: Fresh is your ordinary power curve, and After 1,000 / 2,000 / 3,000 kJ holds the best efforts that started after at least that much work in the ride, so it shows how much power you keep when tired. The CP and W′ table refits Critical Power from each line's 3–30 minute bests and shows how far CP drops against Fresh. Filter by date or year and by indoor or outdoor rides, and toggle bins on or off; the lines and the fit update instantly. Hover or touch the chart to see the best power at that duration and the ride that set it, and click to open that ride. The heavy step runs once per page load on your GPU with WebGPU, and on the CPU in browsers without it, entirely on your device. It needs the full second-by-second power stream of each ride: new rides store it during sync, and older rides' streams download during sync too, one Strava request per ride paced by the rate limit. Press 'Download now' on the page to fetch them right away.
+                </div>
+              </details>
+
+              <details class="group py-3">
+                <summary class="flex items-center justify-between cursor-pointer" style="font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; color: var(--text);">
+                  What is Bike Fit?
+                  <svg class="w-4 h-4 group-open:rotate-180 transition-transform flex-shrink-0 ml-2" style="color: var(--text-tertiary);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="pt-3 pb-1" style="font-family: var(--font-body); font-size: 0.875rem; color: var(--text-secondary);">
+                  A page that measures your position on the bike from a video. Put the bike on a trainer and the phone about 3 metres to the side, then open Bike Fit from the avatar menu. It finds your joints in the video, measures your knee, hip, back and elbow angles, compares them with published ranges and suggests what to change. Record again after an adjustment to compare before with after. Compare two recordings rather than trust one number: in tests with a drawn rider the knee read 5 to 7° too straight, while the difference between two saddle heights was right within 1°. The video, pictures and measurements stay in this browser. The code loads only when you open the page, and the first recording downloads the model that finds your joints (28 MB). It needs no Strava data.
                 </div>
               </details>
 

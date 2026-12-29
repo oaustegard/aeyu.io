@@ -692,7 +692,18 @@ export async function forEachRideStreams(fn) {
   });
 }
 
+// Bike Fit is a separate page with its own database, see src/bike-fit/store.js
+async function clearBikeFit() {
+  await globalThis.caches?.delete("bike-fit-model").catch(() => {});
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.deleteDatabase("aeyu-bike-fit");
+    req.onsuccess = req.onblocked = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+
 export async function clearAllData() {
+  if (activeDBName === DB_NAME) await clearBikeFit();
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const storeNames = ["auth", "activities", "segments", "sync_state", "routes", "streams", "ride_streams"];

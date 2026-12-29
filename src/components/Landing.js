@@ -180,8 +180,9 @@ export function Landing() {
             <p>
               Completely. Your Strava data never leaves your browser. There are
               no analytics, no tracking pixels, no cookies, no server logs.
-              The app is a static page hosted on GitHub Pages. The only network
-              requests go directly to Strava's API from your browser.
+              The app is a static page hosted on GitHub Pages. Apart from loading
+              the app itself, and the Bike Fit model if you use that page, the only
+              network requests go directly to Strava's API from your browser.
             </p>
           <//>
 
@@ -292,6 +293,15 @@ export function Landing() {
               segments lighting up as you finish them. On any segment you can race every past effort of
               your own as ghosts and watch where today's ride passes them, or
               save a 30-second video of the ride to share.
+            </p>
+          <//>
+
+          <${FaqItem} q="Can I check my position on the bike?">
+            <p>
+              Yes, and it needs no Strava account. <a href="/bike-fit" style="color: var(--accent); text-decoration: underline;">Bike Fit</a> films
+              you pedalling on a trainer, finds your joints in the video, measures
+              your knee, hip, back and arm angles, and compares before with after.
+              The video never leaves your browser.
             </p>
           <//>
 

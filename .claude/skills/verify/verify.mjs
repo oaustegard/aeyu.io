@@ -1,5 +1,5 @@
 // The main flow of aeyu.io in headless Chromium: landing -> "try the demo" -> dashboard ->
-// an activity with awards -> back -> exit demo -> demo again. Then the fatigue kernel's
+// an activity with awards -> back -> Bike Fit and its example -> exit demo -> demo again. Then the fatigue kernel's
 // GPU-vs-CPU differential (test/fatigue-gpu-check.mjs) unless --no-gpu.
 //   node .claude/skills/verify/verify.mjs [--no-gpu] [--base URL] [--shots DIR]
 import { createRequire } from 'node:module';
@@ -50,10 +50,13 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
   // Only the app's own origin loads. Google Fonts and Strava are aborted, so their
   // availability cannot change the result (the demo must work without Strava anyway).
-  const strava = [];
+  const strava = [], bikeFit = [];
   await ctx.route('**/*', (r) => {
     const u = new URL(r.request().url());
     if (/(^|\.)strava\.com$/.test(u.hostname)) strava.push(u.pathname);
+    if (/\/(bike-fit|webgpu-kit|onnxruntime)(\.|\/|$)/.test(u.pathname)) bikeFit.push(u.pathname);
+    // GitHub Pages serves /demo from demo.html; python's server does not
+    if (server && u.origin === origin && /^\/[\w-]+$/.test(u.pathname)) return r.continue({ url: `${origin}${u.pathname}.html${u.search}` });
     return u.origin === origin ? r.continue() : r.abort();
   });
   const page = await ctx.newPage();
@@ -114,9 +117,28 @@ try {
     await page.goBack();
     check('back: returns to the demo dashboard', await until(/Recent Activities/, 10000));
 
-    // 5. Exit the demo from the avatar menu, then enter it again
+    // 5. Bike Fit: nothing of it loads before the menu item is used, and it needs no Strava data
+    const menu = () => page.locator('header button[title$="menu"], header button[title="Menu"]').first().click({ timeout: 5000 }).catch(() => {});
+    check('bike fit: not loaded with the dashboard', bikeFit.length === 0, bikeFit.slice(0, 3).join(', '));
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.locator('header button[title$="menu"], header button[title="Menu"]').first().click({ timeout: 5000 }).catch(() => {});
+    await menu();
+    await page.getByText('Bike Fit', { exact: true }).first().click({ timeout: 5000 }).catch(() => {});
+    const fit = await until(/Record a fit/, 10000);
+    check('bike fit: opens from the avatar menu with the privacy notice', fit && /100% client-side/.test(await text()), page.url().replace(origin, ''));
+    if (fit) {
+      await shot('4-bike-fit');
+      await page.getByText('See an example').click();
+      const cmp = await until(/What changed[\s\S]*\+\d+°/, 10000);
+      const drawn = await page.waitForFunction(() => [...document.querySelectorAll('.pair canvas')].filter((c) => c.width > 300 && c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data[3] === 255).length === 2, null, { timeout: 10000 }).then(() => true, () => false);
+      check('bike fit: the example compares two fits and draws both', cmp && drawn);
+      await shot('5-bike-fit-compare');
+      await page.locator('.bar-top a').click();
+      check('bike fit: the header leads back to the demo dashboard', await until(/Recent Activities/));
+    }
+
+    // 6. Exit the demo from the avatar menu, then enter it again
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await menu();
     const exit = page.getByText('Exit Demo').first();
     if (await exit.waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false)) {
       await exit.click();
@@ -141,7 +163,7 @@ try {
 }
 console.log(`flow: ${results.filter(Boolean).length}/${results.length} in ${Date.now() - t0} ms`);
 
-// 6. Fatigue kernel: GPU table must equal the CPU reference cell for cell (SwiftShader).
+// 7. Fatigue kernel: GPU table must equal the CPU reference cell for cell (SwiftShader).
 if (!argv.includes('--no-gpu') && !arg('--base')) {
   const nm = join(ROOT, 'node_modules');   // the check imports 'playwright' as ESM, which ignores NODE_PATH
   for (const p of ['playwright', 'playwright-core']) {

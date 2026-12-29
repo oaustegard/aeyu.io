@@ -1,5 +1,5 @@
 # aeyu.io/
-*Files: 27 | Subdirectories: 4*
+*Files: 26 | Subdirectories: 4*
 
 ## Subdirectories
 
@@ -12,22 +12,25 @@
 
 ### CHANGELOG.md
 - aeyu.io Changelog `h1` :1
-- 2026-10-22 (later) `h2` :7
-- 2026-10-22 `h2` :17
-- 2026-10-21 `h2` :26
-- 2026-10-20 `h2` :34
-- 2026-10-19 `h2` :54
-- 2026-08-19 `h2` :65
-- 2026-08-02 `h2` :75
-- 2026-05-25 `h2` :89
-- 2026-03-14 `h2` :98
-- 2026-03-13 `h2` :130
-- 2026-03-12 `h2` :142
-- 2026-03-11 `h2` :151
-- 2026-03-10 `h2` :186
-- 2026-03-09 `h2` :236
-- 2026-03-08 `h2` :298
-- 2025-05-24 – 2025-05-25 `h2` :311
+- 2026-12-29 `h2` :7
+- 2026-11-18 `h2` :17
+- 2026-10-30 `h2` :23
+- 2026-10-22 (later) `h2` :31
+- 2026-10-22 `h2` :41
+- 2026-10-21 `h2` :50
+- 2026-10-20 `h2` :58
+- 2026-10-19 `h2` :78
+- 2026-08-19 `h2` :89
+- 2026-08-02 `h2` :99
+- 2026-05-25 `h2` :113
+- 2026-03-14 `h2` :122
+- 2026-03-13 `h2` :154
+- 2026-03-12 `h2` :166
+- 2026-03-11 `h2` :175
+- 2026-03-10 `h2` :210
+- 2026-03-09 `h2` :260
+- 2026-03-08 `h2` :322
+- 2025-05-24 – 2025-05-25 `h2` :335
 
 ### CLAUDE.md
 - CLAUDE.md — aeyu.io (Participation Awards) `h1` :1
@@ -35,21 +38,21 @@
 - Code Navigation `h2` :9
 - Tech Stack `h2` :22
 - Architecture `h2` :31
-- Key Concepts `h2` :84
-- Development Patterns `h2` :102
-- Common Tasks `h2` :125
-- Gotchas `h2` :146
+- Key Concepts `h2` :97
+- Development Patterns `h2` :118
+- Common Tasks `h2` :141
+- Gotchas `h2` :162
 
 ### README.md
 - aeyu.io — Participation Awards `h1` :5
 - How It Works `h2` :15
 - Self-Hosting Guide `h2` :24
 - Architecture `h2` :94
-- Award Types `h2` :149
-- Running Tests `h2` :155
-- Development `h2` :166
-- License `h2` :172
-- Acknowledgments `h2` :180
+- Award Types `h2` :150
+- Running Tests `h2` :156
+- Development `h2` :167
+- License `h2` :173
+- Acknowledgments `h2` :181
 
 ### _FEATURES.md
 - _FEATURES.md — aeyu.io `h1` :1
@@ -75,11 +78,19 @@
 - 2. Interactions `h2` :248
 - 3. Invariants `h2` :254
 - 4. Code `h2` :264
+- 1. What the User Sees `h2` :274
+- 2. Interactions `h2` :278
+- 3. Invariants `h2` :286
+- 4. Code `h2` :293
 
 ### activity.html
 > Imports: `app.js`
 - **showLoadError** (f) :49
 - **clearCacheAndReload** (f) :70
+
+### bike-fit.html
+> Imports: `app.js`
+- *No top-level symbols*
 
 ### callback.html
 > Imports: `auth.js`
@@ -169,6 +180,4 @@
 - cappuccino-dps.json
 - demo-data.json
 - manifest.json
-- package-lock.json
-- package.json
 

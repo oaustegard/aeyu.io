@@ -113,6 +113,7 @@ Frontend (100% client-side, no build step)
 │       ├── Landing.js      Pre-auth landing page
 │       ├── Dashboard.js    Main screen
 │       └── ActivityDetail.js  Per-activity view + share cards
+├── bike-fit.html           Bike Fit page (src/bike-fit/), loaded only when opened
 ├── sw.js                   Service worker (PWA offline)
 └── manifest.json           PWA manifest
 

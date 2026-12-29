@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bike Fit — aeyu.io</title>
+    <meta name="description" content="Film yourself pedalling on a trainer. Bike Fit measures your knee, hip, back and arm angles and compares before with after. The video stays in your browser.">
+
+    <!-- Open Graph / Link Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aeyu.io/bike-fit">
+    <meta property="og:title" content="Bike Fit — aeyu.io">
+    <meta property="og:description" content="Film yourself pedalling on a trainer. Bike Fit measures your knee, hip, back and arm angles and compares before with after. The video stays in your browser.">
+    <meta property="og:image" content="https://aeyu.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="aeyu.io">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bike Fit — aeyu.io">
+    <meta name="twitter:description" content="Film yourself pedalling on a trainer. Bike Fit measures your knee, hip, back and arm angles and compares before with after. The video stays in your browser.">
+    <meta name="twitter:image" content="https://aeyu.io/og-image.png">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#F6F3EE">
+
+    <!-- iOS PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="aeyu.io">
+    <link rel="apple-touch-icon" href="/icons/icon-180.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16.png">
+
+    <!-- Fonts (non-render-blocking: load as print, swap to all on load) -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="/app.css">
+    <link rel="stylesheet" href="/bike-fit.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "preact": "/vendor/preact.mjs",
+          "preact/hooks": "/vendor/hooks.mjs",
+          "htm/preact": "/vendor/htm-preact.mjs"
+        }
+      }
+    </script>
+    <script type="module" src="/src/bike-fit/app.js"></script>
+</head>
+<body>
+    <div id="app"><noscript>Bike Fit needs JavaScript.</noscript></div>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(function() {});
+      }
+    </script>
+</body>
+</html>

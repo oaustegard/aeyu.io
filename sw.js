@@ -4,7 +4,10 @@
  * All Strava data lives in IndexedDB — SW just needs to serve the app offline.
  */
 
-const CACHE_NAME = "aeyu-v32";
+const CACHE_NAME = "aeyu-v33";
+
+// Bike Fit stays out of APP_SHELL so installing the app does not download it; its files are cached when it is opened
+const KEEP = [CACHE_NAME, "bike-fit-model"];
 
 const APP_SHELL = [
   "/",
@@ -77,7 +80,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => !KEEP.includes(key))
           .map((key) => caches.delete(key))
       )
     )
@@ -95,6 +98,9 @@ self.addEventListener("fetch", (event) => {
   ) {
     return;
   }
+
+  // Bike Fit keeps its model in a cache of its own
+  if (url.hostname.endsWith(".r2.dev")) return;
 
   // App shell: network-first, cache fallback (deploys are immediately visible)
   // Use cache: "no-cache" to bypass browser HTTP cache and always revalidate

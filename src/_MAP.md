@@ -1,8 +1,9 @@
 # src/
-*Files: 33 | Subdirectories: 1*
+*Files: 33 | Subdirectories: 2*
 
 ## Subdirectories
 
+- [bike-fit/](./bike-fit/_MAP.md)
 - [components/](./components/_MAP.md)
 
 ## Files
@@ -66,45 +67,45 @@
 - **switchToRealDB** (f) `()` :20
 - **deleteDemoDB** (f) `()` :26
 - **openDB** (f) `()` :35
-- **getAuth** (f) `()` :106
-- **setAuth** (f) `(session)` :116
-- **clearAuth** (f) `()` :126
-- **putActivity** (f) `(activity)` :138
-- **putActivities** (f) `(activities)` :148
-- **getActivity** (f) `(id)` :161
-- **getActivitiesByIds** (f) `(ids)` :171
-- **getActivitiesByYear** (f) `(year)` :183
-- **getActivitiesWithoutEfforts** (f) `()` :197
-- **getActivitiesWithoutPower** (f) `()` :216
-- **getActivitiesWithoutHeartRate** (f) `()` :233
-- **getActivitiesWithoutZones** (f) `()` :246
-- **getAllActivities** (f) `()` :262
-- **putSegment** (f) `(segment)` :274
-- **getSegment** (f) `(id)` :284
-- **getAllSegments** (f) `()` :294
-- **appendEffort** (f) `(segmentId, segmentData, effort)` :304
-- **setSegmentKom** (f) `(segmentId, komSeconds, athleteCount = null)` :351
-- **removeEffortsForActivity** (f) `(activityId)` :377
-- **getResetEvent** (f) `()` :413
-- **setResetEvent** (f) `(event)` :423
-- **clearResetEvent** (f) `()` :435
-- **recordRecoveryMilestone** (f) `(segmentId, threshold)` :449
-- **getUserConfig** (f) `()` :467
-- **setUserConfig** (f) `(config)` :477
-- **getSyncState** (f) `()` :503
-- **updateSyncState** (f) `(updates)` :513
-- **putRoutes** (f) `(routes)` :527
-- **getAllRoutes** (f) `()` :541
-- **putStravaRoutes** (f) `(routes)` :553
-- **getStravaRoutes** (f) `()` :563
-- **exportSettings** (f) `()` :575
-- **importSettings** (f) `(data)` :595
-- **getStreams** (f) `(activityId)` :631
-- **putStreams** (f) `(record)` :640
-- **getRideStreams** (f) `(activityId)` :650
-- **putRideStreams** (f) `(record)` :659
-- **forEachRideStreams** (f) `(fn)` :671
-- **clearAllData** (f) `()` :685
+- **getAuth** (f) `()` :116
+- **setAuth** (f) `(session)` :126
+- **clearAuth** (f) `()` :136
+- **putActivity** (f) `(activity)` :148
+- **putActivities** (f) `(activities)` :158
+- **getActivity** (f) `(id)` :171
+- **getActivitiesByIds** (f) `(ids)` :181
+- **getActivitiesByYear** (f) `(year)` :193
+- **getActivitiesWithoutEfforts** (f) `()` :207
+- **getActivitiesWithoutPower** (f) `()` :226
+- **getActivitiesWithoutHeartRate** (f) `()` :243
+- **getActivitiesWithoutZones** (f) `()` :256
+- **getAllActivities** (f) `()` :272
+- **putSegment** (f) `(segment)` :284
+- **getSegment** (f) `(id)` :294
+- **getAllSegments** (f) `()` :304
+- **appendEffort** (f) `(segmentId, segmentData, effort)` :314
+- **setSegmentKom** (f) `(segmentId, komSeconds, athleteCount = null)` :361
+- **removeEffortsForActivity** (f) `(activityId)` :387
+- **getResetEvent** (f) `()` :423
+- **setResetEvent** (f) `(event)` :433
+- **clearResetEvent** (f) `()` :445
+- **recordRecoveryMilestone** (f) `(segmentId, threshold)` :459
+- **getUserConfig** (f) `()` :477
+- **setUserConfig** (f) `(config)` :487
+- **getSyncState** (f) `()` :513
+- **updateSyncState** (f) `(updates)` :523
+- **putRoutes** (f) `(routes)` :537
+- **getAllRoutes** (f) `()` :551
+- **putStravaRoutes** (f) `(routes)` :563
+- **getStravaRoutes** (f) `()` :573
+- **exportSettings** (f) `()` :585
+- **importSettings** (f) `(data)` :605
+- **getStreams** (f) `(activityId)` :641
+- **putStreams** (f) `(record)` :650
+- **getRideStreams** (f) `(activityId)` :660
+- **putRideStreams** (f) `(record)` :669
+- **forEachRideStreams** (f) `(fn)` :681
+- **clearAllData** (f) `()` :705
 
 ### demo-streams.js
 > Imports: `heatmap.js, ride-streams.js`
@@ -211,22 +212,23 @@
 
 ### ride-render.js
 > Imports: `ride-scene.js`
-- **createRideGPURenderer** (f) `(canvas, ribbon)` :127
-- **createRideCanvasRenderer** (f) `(canvas, ribbon)` :197
+- **createRideGPURenderer** (f) `(canvas, ribbon)` :144
+- **createRideCanvasRenderer** (f) `(canvas, ribbon)` :218
 
 ### ride-scene.js
 - **buildRideScene** (f) `(streams, activity, awardsBySegment = new Map(), colors = {}, score = () => 0)` :29
 - **sampleAt** (f) `(scene, time)` :123
 - **pointAtDistance** (f) `(scene, dist)` :138
-- **RIBBON_FLOATS** (variable) :151
-- **packRibbon** (f) `(scene, baseRgb = [0.98, 0.93, 0.86])` :152
-- **hexToRgb** (f) `(hex)` :170
-- **buildGhostRace** (f) `(scene, effort, history)` :182
-- **crowdDensity** (f) `(race, clock, bins = 128)` :225
-- **standings** (f) `(race, clock)` :246
-- **makeCamera** (f) `(b, width, height, { yaw = 0, pitch = 0.9, zoom = 1, zScale = 1 } = {})` :298
-- **sideOnYaw** (f) `(scene, tA = -Infinity, tB = Infinity)` :333
-- **sliceBounds** (f) `(scene, tA, tB)` :349
+- **RIBBON_FLOATS** (variable) :152
+- **packRibbon** (f) `(scene, baseRgb = [0.98, 0.93, 0.86])` :153
+- **powerRgb** (f) `(f)` :184
+- **hexToRgb** (f) `(hex)` :192
+- **buildGhostRace** (f) `(scene, effort, history)` :204
+- **crowdDensity** (f) `(race, clock, bins = 128)` :247
+- **standings** (f) `(race, clock)` :268
+- **makeCamera** (f) `(b, width, height, { yaw = 0, pitch = 0.9, zoom = 1, zScale = 1 } = {})` :320
+- **sideOnYaw** (f) `(scene, tA = -Infinity, tB = Infinity)` :355
+- **sliceBounds** (f) `(scene, tA, tB)` :371
 
 ### ride-streams.js
 - **RIDE_STREAM_KEYS** (variable) :6

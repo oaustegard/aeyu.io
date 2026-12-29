@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Drive aeyu.io's main flow in headless Chromium (landing, "try the demo", dashboard, an activity with awards, back, exit demo, demo again) and run the fatigue kernel's GPU-vs-CPU differential. Run before every commit that touches src/, the HTML entry points, demo-data.json, sw.js or vendor/, and whenever an app change is called done.
+description: Drive aeyu.io's main flow in headless Chromium (landing, "try the demo", dashboard, an activity with awards, back, Bike Fit and its example, exit demo, demo again) and run the fatigue kernel's GPU-vs-CPU differential. Run before every commit that touches src/, the HTML entry points, demo-data.json, sw.js or vendor/, and whenever an app change is called done.
 ---
 
 # Verify: aeyu.io
@@ -11,7 +11,7 @@ Run from the repo root:
 node .claude/skills/verify/verify.mjs
 ```
 
-It exits 0 and prints `OK: 13/13 checks` when the app works. The flow takes
+It exits 0 and prints `OK: 17/17 checks` when the app works. The flow takes
 about 2 s and the GPU differential about 8 s.
 
 | option | effect |
@@ -35,11 +35,14 @@ kernel take their GPU paths.
    the URL is `/activity?id=…`, that the activity's name and Segment Efforts are
    shown, and that the ride replay mounted its canvases.
 4. **Back** returns to the demo dashboard.
-5. **Exit Demo** from the avatar menu returns to the landing page. **Demo again**
+5. **Bike Fit**: none of its files may have loaded so far. The avatar menu opens
+   it, the privacy note shows, the example compares two fits with both pictures
+   drawn, and the header leads back to the demo dashboard.
+6. **Exit Demo** from the avatar menu returns to the landing page. **Demo again**
    reaches the dashboard. This catches state that leaks out of an exit.
-6. **No Strava request** during any of it. `_FEATURES.md` requires that demo
+7. **No Strava request** during any of it. `_FEATURES.md` requires that demo
    mode never touches the Strava API.
-7. **No page errors, no console errors and no failed same-origin requests.**
+8. **No page errors, no console errors and no failed same-origin requests.**
    Requests to other origins (Google Fonts, Strava) are aborted, so the run
    needs no network, and the "Failed to load resource" console lines that
    those aborts cause are ignored.

@@ -4,6 +4,16 @@ All merged pull requests for [aeyu.io](https://aeyu.io), a Strava-powered cyclin
 
 -----
 
+## 2026-12-29
+
+### Features
+
+- **Bike Fit** — a new page (avatar menu → Bike Fit, or `/bike-fit` without signing in) measures a rider's position from a video, copied from the `bike-fit` page in `oaustegard/experiments` and restyled to Terrain. The rider puts the bike on a trainer and the phone about 3 m to the side, and recording starts once they pedal. RTMPose-m finds 26 joints per frame, and the page reads the knee, hip, back and elbow angles off the mean pedal stroke, compares them with published ranges, suggests changes, and lays two fits over each other. A second view from the front shows how far the knees swing sideways. The video, pictures and measurements stay in the browser: a full recording makes no request other than GETs for the page, its fonts and the model. On videos of a drawn rider with known angles the knee reads 5–7° too straight, and the difference between two saddle heights is right within 1°. No real rider has been measured against laboratory equipment.
+- **Loaded only when opened** — Bike Fit is a page of its own (`bike-fit.html`, `src/bike-fit/`), so the dashboard gains a menu item and an FAQ entry and no code. Its files are left out of the service worker's `APP_SHELL`. The 28 MB model comes from R2 at the first recording and stays in a cache named `bike-fit-model`, which service worker updates keep. Browsers without WebGPU also load ONNX Runtime (12 MB, from `vendor/`). `verify.mjs` fails if anything of Bike Fit loads with the dashboard.
+- **Delete all data** also removes the saved fits and the model.
+
+-----
+
 ## 2026-11-18
 
 ### Fixes

@@ -266,3 +266,35 @@ The page (`/export.html`) has a dark navy background with a single content block
 `export.html` `:2` — Contains `getToken` function which reads a session from IndexedDB and renders either the token value or the "No session found in IndexedDB." message. This is the sole logic file for this page; no framework or shared `app.js` is imported.
 
 ---
+
+---
+
+### `/bike-fit`
+
+## 1. What the User Sees
+
+A brown header with a back link, the wordmark and "Bike Fit". Below it a card with a short description, **"Record a fit"** and **"See an example"**, the privacy note ("100% client-side — your data never touches our servers.") and a drawn rider with the joints marked. Two more cards explain the setup and how far to trust the numbers. Saved fits are listed once there are any.
+
+## 2. Interactions
+
+- **Avatar menu → "Bike Fit"** on the dashboard → loads `/bike-fit` as a separate page; also linked from the landing page's FAQ
+- **"Record a fit"** → name, kind of riding and crank length, then the camera (recording starts once the rider pedals) or a video file
+- **A result** → pictures with the joints drawn in, angles against published ranges, what to change, a saddle position to try, an optional front view, "Save as picture", "Delete"
+- **"See an example"** and **"Compare"** → two fits side by side with the change in each angle
+- **Back link in the header** → `/demo` while the demo is active, otherwise `/`
+
+## 3. Invariants
+
+- Nothing of Bike Fit loads before its page is opened, and its files are not in the service worker's `APP_SHELL`
+- Works without a Strava sign-in and reads no Strava data
+- The video, pictures and measurements are never sent anywhere; every request is a GET for the page, its fonts, the model or the ONNX runtime
+- Fits and settings are kept in the IndexedDB database `aeyu-bike-fit`; "Delete all data from this browser" removes it and the cached model
+
+## 4. Code
+
+| Feature | Source |
+|---|---|
+| Entry page and styles | `bike-fit.html`, `bike-fit.css` |
+| Screens and routes | `src/bike-fit/app.js` |
+| Menu item and FAQ | `src/components/Dashboard.js`, `src/components/Landing.js` |
+| Delete all data | `src/db.js` (`clearAllData`) |
