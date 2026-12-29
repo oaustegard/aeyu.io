@@ -12,6 +12,10 @@ All merged pull requests for [aeyu.io](https://aeyu.io), a Strava-powered cyclin
 - **Loaded only when opened** — Bike Fit is a page of its own (`bike-fit.html`, `src/bike-fit/`), so the dashboard gains a menu item and an FAQ entry and no code. Its files are left out of the service worker's `APP_SHELL`. The 28 MB model comes from R2 at the first recording and stays in a cache named `bike-fit-model`, which service worker updates keep. Browsers without WebGPU also load ONNX Runtime (12 MB, from `vendor/`). `verify.mjs` fails if anything of Bike Fit loads with the dashboard.
 - **Delete all data** also removes the saved fits and the model.
 
+### Fixes
+
+- **Bike Fit blank with a tracker blocker** — EasyPrivacy, a filter list that uBlock Origin uses by default, blocks every file named `analyse.js`, so Bike Fit never started for those visitors. The file is now `measure.js`, a test rejects names of that kind, and a file that fails to load now shows a message instead of an empty page.
+
 -----
 
 ## 2026-11-18

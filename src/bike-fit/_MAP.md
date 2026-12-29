@@ -14,11 +14,6 @@
 - **moveFor** (f) `(stroke, key, target, how)` :191
 - **advice** (f) `(fit)` :212
 
-### analyse.js
-> Imports: `fit.js`
-- **analyse** (f) `(video, blob, pose, o)` :18
-- **flipbook** (f) `(r, frames, pictures, w, h)` :139
-
 ### app.js
 > Imports: `preact, hooks, fit.js, advice.js, pose.js`...
 - *No top-level symbols*
@@ -62,6 +57,11 @@
 - **RANGES** (variable) :603
 - **range** (variable) :615
 - **outside** (variable) :617
+
+### measure.js
+> Imports: `fit.js`
+- **analyse** (f) `(video, blob, pose, o)` :18
+- **flipbook** (f) `(r, frames, pictures, w, h)` :139
 
 ### pose.js
 > Imports: `graph.js, gpu.js`

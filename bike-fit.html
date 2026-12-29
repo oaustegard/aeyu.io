@@ -51,10 +51,15 @@
         }
       }
     </script>
-    <script type="module" src="/src/bike-fit/app.js"></script>
+    <script type="module" src="/src/bike-fit/app.js" onerror="document.getElementById('load-failed').hidden = false"></script>
 </head>
 <body>
     <div id="app"><noscript>Bike Fit needs JavaScript.</noscript></div>
+    <main id="load-failed" hidden>
+      <h1>Bike Fit did not load</h1>
+      <p>One of its files could not be fetched. Check your connection and reload. If that does not help, an ad or tracker blocker may be stopping the file: turn it off for aeyu.io and reload.</p>
+      <p class="acts"><button type="button" onclick="location.reload()">Reload</button><a class="button" href="/">Back to aeyu.io</a></p>
+    </main>
     <script>
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("/sw.js").catch(function() {});

@@ -62,7 +62,7 @@ src/
     app.js          Screens, hash routes (#/new, #/fit/ID, #/compare/A/B), header
     pose.js         RTMPose-m: model download and cache, WebGPU engine, ONNX Runtime fallback
     capture.js      Camera, voice prompts, automatic start of the recording
-    analyse.js      Plays the video through the model and picks the pictures to keep
+    measure.js      Plays the video through the model and picks the pictures to keep
     fit.js          Joints per frame to angles (no DOM)
     advice.js       Published ranges, verdicts, what to change
     draw.js         Skeleton on the picture, share picture

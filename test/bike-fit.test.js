@@ -196,3 +196,10 @@ test("installing the app does not download Bike Fit, and an update keeps its mod
   const pose = fs.readFileSync(new URL("../src/bike-fit/pose.js", import.meta.url), "utf8");
   assert.match(pose, /open\("bike-fit-model"\)/);
 });
+
+// EasyPrivacy blocks any /analyse.js, which left the page blank for everyone with uBlock Origin
+test("no file is named like a tracker", () => {
+  const named = fs.readdirSync(new URL("../src", import.meta.url), { recursive: true }).filter((f) => f.endsWith(".js"));
+  assert.ok(named.length > 40);
+  for (const f of named) assert.doesNotMatch(f, /(^|\/)(analy[sz]e[rs]?|analytics?|track(er|ing)?|stats?|metrics?|telemetry|beacon|pixel|ads?|banner)\.js$/i);
+});
