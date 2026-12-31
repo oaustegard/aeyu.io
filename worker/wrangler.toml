@@ -1,6 +1,17 @@
 name = "participation-awards-worker"
 main = "worker.js"
 compatibility_date = "2024-01-01"
+preview_urls = false
+
+# Workers Logs records errors and console output only. invocation_logs stays off because it would store
+# each visitor's IP address, and the app's FAQ promises "no server logs". Never log a Strava code or token.
+[observability]
+enabled = true
+redact_query_string = true
+
+[observability.logs]
+enabled = true
+invocation_logs = false
 
 # Secrets (set via `wrangler secret put`):
 #   STRAVA_CLIENT_ID

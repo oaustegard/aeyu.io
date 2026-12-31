@@ -168,9 +168,6 @@
 - **showLoadError** (f) :49
 - **clearCacheAndReload** (f) :70
 
-### skill-callback.html
-- *No top-level symbols*
-
 ### sw.js
 - *No top-level symbols*
 
